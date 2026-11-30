@@ -21,13 +21,23 @@ and Windows.
 
 ## Install
 
+Download it from [Releases](https://github.com/gkachru/chaat-push-relay/releases):
+`chaat-push-relay-<version>-x86_64-pc-windows-msvc.zip` for Windows,
+`chaat-push-relay-<version>-x86_64-unknown-linux-gnu.tar.gz` for Linux (glibc
+2.35 or later), or the `.deb` below. `checksums.txt` lists each file's
+SHA-256. Each archive holds the program, this README, the license and
+`licenses/dependencies.txt`, the notices of the Rust crates it is built from.
+Unpack it anywhere; the program needs no other files.
+
+Or build it yourself:
+
 ```
 cargo build --release --locked
 ```
 
 The program is `target/release/chaat-push-relay` (on Windows,
 `target\release\chaat-push-relay.exe`). Chaat never downloads or updates a
-plugin; you build or install it yourself.
+plugin; you download, build or install it yourself.
 
 You also need `cloudflared`. Install it yourself from Cloudflare. The plugin
 never installs or updates it. It uses the file named in the "cloudflared
@@ -37,15 +47,18 @@ your PATH.
 ## Install on Debian or Ubuntu
 
 For Ubuntu 22.04 or later and Debian 12 or later (amd64; the package needs
-glibc 2.35 or later). Build the package with `packaging/deb.sh` (needs
-`cargo-deb`, `cargo-zigbuild` and `zig`), then:
+glibc 2.35 or later). Download `chaat-push-relay_<version>-1_amd64.deb` from
+[Releases](https://github.com/gkachru/chaat-push-relay/releases), or build it
+with `packaging/deb.sh` (needs `cargo-deb`, `cargo-zigbuild` and `zig`; it
+writes to `dist/`), then:
 
 ```
-sudo apt install ./dist/chaat-push-relay_0.1.0-1_amd64.deb
+sudo apt install ./chaat-push-relay_0.1.0-1_amd64.deb
 ```
 
 The package installs the program as `/usr/lib/chaat/plugins/chaat-push-relay`
-and this README in `/usr/share/doc/chaat-push-relay/`. It depends on `libc6`
+and this README and the dependency notices in
+`/usr/share/doc/chaat-push-relay/`. It depends on `libc6`
 and `ca-certificates`, recommends `cloudflared` and suggests `chaat`.
 
 In Chaat, open Settings › Plugins, choose **Add plugin…** and pick

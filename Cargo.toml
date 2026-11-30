@@ -44,4 +44,5 @@ suggests = "chaat"
 assets = [
     ["target/release/chaat-push-relay", "usr/lib/chaat/plugins/chaat-push-relay", "755"],
     ["README.md", "usr/share/doc/chaat-push-relay/README.md", "644"],
+    ["licenses/dependencies.txt", "usr/share/doc/chaat-push-relay/dependencies.txt", "644"],
 ]
